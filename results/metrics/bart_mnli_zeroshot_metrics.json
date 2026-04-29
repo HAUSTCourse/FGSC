@@ -1,0 +1,11 @@
+{
+  "subset_accuracy": 0.02,
+  "f1_macro": 0.3208481694961273,
+  "f1_micro": 0.3325062034739454,
+  "casualty_f1": 0.43243243243243246,
+  "infrastructure_damage_f1": 0.46153846153846156,
+  "request_for_help_f1": 0.18823529411764706,
+  "rescue_or_aid_f1": 0.48936170212765956,
+  "shelter_or_supply_f1": 0.1,
+  "situation_update_f1": 0.2535211267605634
+}

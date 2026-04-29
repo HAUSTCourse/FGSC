@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime outputs
+logs/
+*.log
+wandb/
+
+# Large datasets and model artifacts
+data/external/
+data/processed/
+models/
+results/*/best_model/
+results/*/checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local credentials
+.env
+*api*key*
+modelapi.txt

@@ -1,0 +1,7 @@
+doc_id,platform,event_name,disaster_type,publish_time,text_clean,lang,is_duplicate,informative_label,multilabel,event_group,split
+sample_001,twitter,hurricane,hurricane,,"Heavy damage reported in coastal areas after the hurricane made landfall. Multiple buildings collapsed.",en,false,informative,infrastructure_damage,hurricane:coastal_region,train
+sample_002,twitter,earthquake,earthquake,,"Rescue teams have been deployed to the earthquake-affected region. Search operations are ongoing.",en,false,informative,rescue_or_aid,earthquake:central_city,train
+sample_003,twitter,flood,flood,,"Urgent: families trapped on rooftops due to rising floodwaters. Need immediate evacuation.",en,false,informative,request_for_help,flood:river_basin,test
+sample_004,twitter,wildfire,wildfire,,"3 confirmed dead and 15 injured in the wildfire. Emergency services overwhelmed.",en,false,informative,casualty,wildfire:mountain_area,test
+sample_005,twitter,hurricane,hurricane,,"Shelter set up at the community center. Food and water being distributed to evacuees.",en,false,informative,shelter_or_supply,hurricane:coastal_region,train
+sample_006,twitter,earthquake,earthquake,,"Magnitude 6.2 aftershock recorded. Residents advised to stay outdoors.",en,false,informative,situation_update,earthquake:central_city,dev
