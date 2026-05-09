@@ -30,7 +30,7 @@ The main English experiments use public third-party datasets that should be down
 This repository includes:
 
 - `data/sample/example_format.csv`: expected CSV format.
-- `data/chinese_gold_177_reviewed.csv`: manually reviewed Chinese evaluation set used for boundary testing.
+- `data/chinese_gold_177_reviewed.csv`: manually reviewed Chinese evaluation set used for boundary testing. It contains 160 informative examples with at least one semantic label and 17 non-informative examples with no positive semantic label.
 - `data/chinese_gold_177_translated.csv`: the same Chinese evaluation set with English translations used in the translation-bridge experiment.
 
 See `docs/DATA_STATEMENT.md` for field definitions and reuse notes.
@@ -41,7 +41,7 @@ See `docs/DATA_STATEMENT.md` for field definitions and reuse notes.
 |---|---:|---:|---:|
 | TF-IDF + Logistic Regression | 0.6641 | 0.6133 | 0.7784 |
 | BERT-base | 0.9076 | 0.8824 | 0.9157 |
-| BART-MNLI Zero-shot | 0.0200 | 0.3208 | 0.3325 |
+| BART-MNLI Zero-shot | 0.0570 | 0.3581 | 0.3623 |
 
 External validation on HumAID gives `Macro-F1 = 0.8132`.
 

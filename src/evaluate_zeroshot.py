@@ -23,10 +23,11 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Zero-shot classification evaluation")
     parser.add_argument("--data", default="data/processed/crisissense_converted.csv")
     parser.add_argument("--output-dir", default="results/zeroshot")
-    parser.add_argument("--sample-size", type=int, default=500,
-                        help="Number of test samples to evaluate")
+    parser.add_argument("--sample-size", type=int, default=0,
+                        help="Number of test samples to evaluate. Use 0 for the full test split.")
     parser.add_argument("--model-name", default="facebook/bart-large-mnli")
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--device", default="auto", help="auto/cpu/cuda or a pipeline device id.")
     return parser.parse_args()
 
 
@@ -50,12 +51,29 @@ def load_test_data(data_path, sample_size=None):
     return texts, true_labels
 
 
-def call_local_model_batch(texts, model_name="facebook/bart-large-mnli", batch_size=8):
+def resolve_pipeline_device(device):
+    """Convert user-facing device options to Hugging Face pipeline ids."""
+    if device == "auto":
+        import torch
+
+        return 0 if torch.cuda.is_available() else -1
+    if device == "cpu":
+        return -1
+    if device == "cuda":
+        return 0
+    return int(device)
+
+
+def call_local_model_batch(texts, model_name="facebook/bart-large-mnli", batch_size=8, device="auto"):
     """Run zero-shot classification using a local BART-MNLI model."""
     from transformers import pipeline
 
     print(f"Loading model {model_name}...")
-    classifier = pipeline("zero-shot-classification", model=model_name, device=-1)
+    classifier = pipeline(
+        "zero-shot-classification",
+        model=model_name,
+        device=resolve_pipeline_device(device),
+    )
     print("Model loaded. Starting predictions...")
 
     all_predictions = []
@@ -108,6 +126,7 @@ def main():
         texts,
         model_name=args.model_name,
         batch_size=args.batch_size,
+        device=args.device,
     )
     predictions = predictions[: len(texts)]
 

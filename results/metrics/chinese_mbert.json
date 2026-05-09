@@ -9,8 +9,9 @@
     "shelter_or_supply": 10,
     "situation_update": 32
   },
-  "model_path": "results\\mbert_model\\best_model",
+  "model_path": "outputs\\mbert_crisissense_devtest\\best_model",
   "threshold": 0.5,
+  "device": "cuda",
   "metrics": {
     "subset_accuracy": 0.192090395480226,
     "f1_macro": 0.26838187324565826,

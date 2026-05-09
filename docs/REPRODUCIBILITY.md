@@ -42,6 +42,8 @@ data/processed/humaid_converted.csv
 data/processed/humaid_converted_test.csv
 ```
 
+The CrisisSense-LLM conversion script builds a deterministic proxy event group from normalized disaster type and primary location. All posts in the same proxy group are assigned to the same split. The intended split ratio is 70% training, 10% validation, and 20% test.
+
 ## 3. Main Experiments
 
 TF-IDF + Logistic Regression:
@@ -68,6 +70,8 @@ python src/train_bert.py \
 
 The validation split is used for checkpoint selection. The test split is evaluated after training.
 
+Default Transformer settings are seed `42`, maximum sequence length `128`, batch size `16`, learning rate `2e-5`, three epochs, and prediction threshold `0.5`. Checkpoint selection uses validation Macro-F1; the held-out test split is reserved for final reporting.
+
 BART-MNLI zero-shot evaluation:
 
 ```bash
@@ -76,6 +80,8 @@ python src/evaluate_zeroshot.py \
   --model-name facebook/bart-large-mnli \
   --output-dir results/zeroshot
 ```
+
+By default, `--sample-size 0` evaluates the full test split. Pass a positive `--sample-size` only for a quick smoke run.
 
 ## 4. External Validation
 

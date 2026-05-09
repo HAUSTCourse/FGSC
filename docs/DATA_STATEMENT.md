@@ -22,6 +22,8 @@ Columns:
 | `final_informative_label_gold` | Final informative/non-informative label |
 | `final_multilabel_gold` | Pipe-separated final semantic labels |
 
+The reviewed set contains 160 informative examples with at least one semantic label and 17 non-informative examples represented by an empty `final_multilabel_gold` field, meaning no positive semantic label among the six target categories.
+
 ### `data/chinese_gold_177_translated.csv`
 
 Translation-bridge evaluation input. It contains the same reviewed Chinese examples plus:

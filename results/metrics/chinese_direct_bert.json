@@ -9,8 +9,9 @@
     "shelter_or_supply": 0,
     "situation_update": 50
   },
-  "model_path": "results\\bert_model\\best_model",
+  "model_path": "outputs\\bert_event_group_devtest\\best_model",
   "threshold": 0.5,
+  "device": "cuda",
   "metrics": {
     "subset_accuracy": 0.096045197740113,
     "f1_macro": 0.052173913043478265,
