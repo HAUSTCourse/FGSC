@@ -16,12 +16,20 @@ from tqdm import tqdm
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 
-from src.utils import (
-    ALL_LABELS,
-    parse_labels,
-    compute_classification_metrics,
-    resolve_device,
-)
+try:
+    from src.utils import (
+        ALL_LABELS,
+        parse_labels,
+        compute_classification_metrics,
+        resolve_device,
+    )
+except ModuleNotFoundError:
+    from utils import (
+        ALL_LABELS,
+        parse_labels,
+        compute_classification_metrics,
+        resolve_device,
+    )
 
 
 def parse_args():

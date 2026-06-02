@@ -19,12 +19,20 @@ from transformers import (
     TrainingArguments,
 )
 
-from src.utils import (
-    ALL_LABELS,
-    parse_labels,
-    set_seed,
-    compute_classification_metrics,
-)
+try:
+    from src.utils import (
+        ALL_LABELS,
+        parse_labels,
+        set_seed,
+        compute_classification_metrics,
+    )
+except ModuleNotFoundError:
+    from utils import (
+        ALL_LABELS,
+        parse_labels,
+        set_seed,
+        compute_classification_metrics,
+    )
 
 
 class DisasterDataset(Dataset):

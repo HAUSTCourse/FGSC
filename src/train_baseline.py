@@ -21,7 +21,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 
 
-from src.utils import ALL_LABELS
+try:
+    from src.utils import ALL_LABELS
+except ModuleNotFoundError:
+    from utils import ALL_LABELS
 
 
 def parse_args() -> argparse.Namespace:

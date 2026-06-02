@@ -10,7 +10,10 @@ from sklearn.metrics import f1_score, accuracy_score
 from tqdm import tqdm
 
 
-from src.utils import ALL_LABELS, parse_labels, compute_classification_metrics
+try:
+    from src.utils import ALL_LABELS, parse_labels, compute_classification_metrics
+except ModuleNotFoundError:
+    from utils import ALL_LABELS, parse_labels, compute_classification_metrics
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Zero-shot classification evaluation")
