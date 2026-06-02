@@ -24,14 +24,7 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import Pipeline
 
 
-ALL_LABELS = [
-    "casualty",
-    "infrastructure_damage",
-    "request_for_help",
-    "rescue_or_aid",
-    "shelter_or_supply",
-    "situation_update",
-]
+from src.utils import ALL_LABELS
 
 
 def parse_args() -> argparse.Namespace:

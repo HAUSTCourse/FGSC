@@ -153,7 +153,20 @@ def draw_grouped_bar_chart(
     plt.close(figure)
 
 
-def add_box(axis, xy, width, height, title, body, facecolor):
+def add_box(
+    axis,
+    xy,
+    width,
+    height,
+    title,
+    body,
+    facecolor,
+    title_y=0.73,
+    body_y=0.40,
+    title_fontsize=12,
+    body_fontsize=10,
+    body_linespacing=1.4,
+):
     box = FancyBboxPatch(
         xy,
         width,
@@ -167,23 +180,23 @@ def add_box(axis, xy, width, height, title, body, facecolor):
     x0, y0 = xy
     axis.text(
         x0 + width / 2,
-        y0 + height * 0.73,
+        y0 + height * title_y,
         title,
         ha="center",
         va="center",
-        fontsize=12,
+        fontsize=title_fontsize,
         fontweight="bold",
         color="#223046",
     )
     axis.text(
         x0 + width / 2,
-        y0 + height * 0.40,
+        y0 + height * body_y,
         body,
         ha="center",
         va="center",
-        fontsize=10,
+        fontsize=body_fontsize,
         color="#223046",
-        linespacing=1.4,
+        linespacing=body_linespacing,
     )
 
 
@@ -239,18 +252,22 @@ def draw_framework_figure(output_path: Path) -> None:
 
     add_box(
         axis,
-        (0.39, 0.74),
+        (0.39, 0.68),
         0.22,
-        0.16,
+        0.22,
         "Human-in-the-Loop",
         "Seed model\nSelective adjudication\nIncremental retraining",
         "#EEF0FA",
+        title_y=0.78,
+        body_y=0.36,
+        body_fontsize=9.4,
+        body_linespacing=1.25,
     )
 
     add_arrow(axis, (0.22, 0.43), (0.26, 0.43))
     add_arrow(axis, (0.44, 0.43), (0.48, 0.43))
     add_arrow(axis, (0.66, 0.43), (0.70, 0.43))
-    add_arrow(axis, (0.57, 0.60), (0.57, 0.74))
+    add_arrow(axis, (0.57, 0.60), (0.57, 0.68))
     add_arrow(axis, (0.79, 0.60), (0.61, 0.82))
 
     axis.text(

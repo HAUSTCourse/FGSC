@@ -10,14 +10,7 @@ from sklearn.metrics import f1_score, accuracy_score
 from tqdm import tqdm
 
 
-ALL_LABELS = [
-    "casualty",
-    "infrastructure_damage",
-    "request_for_help",
-    "rescue_or_aid",
-    "shelter_or_supply",
-    "situation_update",
-]
+from src.utils import ALL_LABELS, parse_labels, compute_classification_metrics
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Zero-shot classification evaluation")
@@ -39,14 +32,8 @@ def load_test_data(data_path, sample_size=None):
     if sample_size and len(test_df) > sample_size:
         test_df = test_df.sample(n=sample_size, random_state=42)
 
-    def _parse_labels(label_str):
-        if pd.isna(label_str) or not label_str:
-            return [0] * len(ALL_LABELS)
-        labels = label_str.split("|")
-        return [1 if label in labels else 0 for label in ALL_LABELS]
-
     texts = test_df["text_clean"].tolist()
-    true_labels = [_parse_labels(x) for x in test_df["multilabel"]]
+    true_labels = [parse_labels(x) for x in test_df["multilabel"]]
     print(f"Loaded {len(texts)} test samples")
     return texts, true_labels
 
@@ -95,22 +82,6 @@ def call_local_model_batch(texts, model_name="facebook/bart-large-mnli", batch_s
     return all_predictions, []
 
 
-def compute_metrics(true_labels, pred_labels):
-    """Compute classification metrics."""
-    true_labels = np.array(true_labels)
-    pred_labels = np.array(pred_labels)
-
-    metrics = {
-        "subset_accuracy": accuracy_score(true_labels, pred_labels),
-        "f1_macro": f1_score(true_labels, pred_labels, average="macro", zero_division=0),
-        "f1_micro": f1_score(true_labels, pred_labels, average="micro", zero_division=0),
-    }
-
-    per_label_f1 = f1_score(true_labels, pred_labels, average=None, zero_division=0)
-    for i, label in enumerate(ALL_LABELS):
-        metrics[f"{label}_f1"] = per_label_f1[i]
-
-    return metrics
 
 
 def main():
@@ -131,7 +102,7 @@ def main():
     predictions = predictions[: len(texts)]
 
     print("\nComputing metrics...")
-    metrics = compute_metrics(true_labels, predictions)
+    metrics = compute_classification_metrics(true_labels, predictions)
 
     print("\n" + "=" * 50)
     print("Zero-Shot Classification Results:")

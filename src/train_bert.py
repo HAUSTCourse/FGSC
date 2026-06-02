@@ -11,7 +11,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import Dataset
 from transformers import (
     AutoModelForSequenceClassification,
@@ -20,15 +19,12 @@ from transformers import (
     TrainingArguments,
 )
 
-
-ALL_LABELS = [
-    "casualty",
-    "infrastructure_damage",
-    "request_for_help",
-    "rescue_or_aid",
-    "shelter_or_supply",
-    "situation_update",
-]
+from src.utils import (
+    ALL_LABELS,
+    parse_labels,
+    set_seed,
+    compute_classification_metrics,
+)
 
 
 class DisasterDataset(Dataset):
@@ -87,12 +83,6 @@ def parse_args():
     return parser.parse_args()
 
 
-def parse_labels(label_str):
-    """Convert a pipe-separated label string to a binary vector."""
-    if pd.isna(label_str) or not str(label_str).strip():
-        return [0] * len(ALL_LABELS)
-    labels = {label.strip() for label in str(label_str).split("|") if label.strip()}
-    return [1 if label in labels else 0 for label in ALL_LABELS]
 
 
 def select_split(df, split_name, text_column, label_column):
@@ -136,16 +126,7 @@ def build_compute_metrics(threshold):
         labels = pred.label_ids
         probs = 1.0 / (1.0 + np.exp(-logits))
         preds = (probs >= threshold).astype(int)
-
-        metrics = {
-            "f1_macro": f1_score(labels, preds, average="macro", zero_division=0),
-            "f1_micro": f1_score(labels, preds, average="micro", zero_division=0),
-            "subset_accuracy": accuracy_score(labels, preds),
-        }
-        per_label_f1 = f1_score(labels, preds, average=None, zero_division=0)
-        for idx, label in enumerate(ALL_LABELS):
-            metrics[f"{label}_f1"] = per_label_f1[idx]
-        return metrics
+        return compute_classification_metrics(labels, preds)
 
     return compute_metrics
 
@@ -176,8 +157,7 @@ def save_predictions(trainer, dataset, split_df, output_dir, threshold, split_na
 
 def main():
     args = parse_args()
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
+    set_seed(args.seed)
 
     train_df, eval_df, test_df = load_data(args)
 

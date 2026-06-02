@@ -14,14 +14,12 @@ from tqdm import tqdm
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 
-ALL_LABELS = [
-    "casualty",
-    "infrastructure_damage",
-    "request_for_help",
-    "rescue_or_aid",
-    "shelter_or_supply",
-    "situation_update",
-]
+from src.utils import (
+    ALL_LABELS,
+    parse_labels,
+    compute_classification_metrics,
+    resolve_device,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -40,17 +38,8 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def resolve_device(device_name: str) -> str:
-    if device_name == "auto":
-        return "cuda" if torch.cuda.is_available() else "cpu"
-    return device_name
 
 
-def parse_labels(value: object) -> list[int]:
-    if pd.isna(value) or not str(value).strip():
-        return [0] * len(ALL_LABELS)
-    labels = {label.strip() for label in str(value).split("|") if label.strip()}
-    return [1 if label in labels else 0 for label in ALL_LABELS]
 
 
 def iter_batches(items: list[str], batch_size: int):
@@ -101,16 +90,6 @@ def predict(
     return probs, preds
 
 
-def compute_metrics(gold: np.ndarray, pred: np.ndarray) -> dict[str, float]:
-    metrics = {
-        "subset_accuracy": accuracy_score(gold, pred),
-        "f1_macro": f1_score(gold, pred, average="macro", zero_division=0),
-        "f1_micro": f1_score(gold, pred, average="micro", zero_division=0),
-    }
-    per_label = f1_score(gold, pred, average=None, zero_division=0)
-    for idx, label in enumerate(ALL_LABELS):
-        metrics[f"{label}_f1"] = float(per_label[idx])
-    return metrics
 
 
 def main() -> None:
@@ -132,7 +111,7 @@ def main() -> None:
         device=device,
     )
 
-    metrics = compute_metrics(gold, predictions)
+    metrics = compute_classification_metrics(gold, predictions)
     result = {
         "total": int(len(df)),
         "input_data": args.data,
