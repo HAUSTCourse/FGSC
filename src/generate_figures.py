@@ -24,8 +24,8 @@ LABEL_ORDER = [
 
 LABEL_DISPLAY = {
     "casualty": "Casualty",
-    "infrastructure_damage": "Infra Damage",
-    "request_for_help": "Help Request",
+    "infrastructure_damage": "Infrastructure\nDamage",
+    "request_for_help": "Request\nfor Help",
     "rescue_or_aid": "Rescue/Aid",
     "shelter_or_supply": "Shelter/Supply",
     "situation_update": "Situation",
@@ -415,6 +415,14 @@ def draw_selective_adjudication_figure(output_path: Path) -> None:
         ("eval_f1_macro", "CrisisSense Test Macro-F1"),
         ("external_f1_macro", "HumAID Test Macro-F1"),
     ]
+    label_offsets = {
+        ("eval_f1_macro", "uncertainty"): -0.004,
+        ("eval_f1_macro", "disagreement"): -0.001,
+        ("eval_f1_macro", "selective_adjudication"): 0.004,
+        ("external_f1_macro", "uncertainty"): -0.004,
+        ("external_f1_macro", "disagreement"): 0.001,
+        ("external_f1_macro", "selective_adjudication"): 0.004,
+    }
 
     for axis, (metric_key, title) in zip(axes, metric_specs):
         for idx, strategy in enumerate(strategy_order):
@@ -434,9 +442,10 @@ def draw_selective_adjudication_figure(output_path: Path) -> None:
                 label=STRATEGY_DISPLAY.get(strategy, strategy),
             )
             if x_values and y_values:
+                label_y = y_values[-1] + label_offsets.get((metric_key, strategy), 0.0)
                 axis.text(
                     x_values[-1] + 8,
-                    y_values[-1],
+                    label_y,
                     f"{y_values[-1]:.3f}",
                     fontsize=8,
                     color=COLORS[idx % len(COLORS)],

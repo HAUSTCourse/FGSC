@@ -1,8 +1,11 @@
 # Fine-Grained Semantic Classification of Disaster-Related Social Media Text
 
-This repository contains the public code, evaluation data, and result artifacts for the paper:
+[![Paper DOI](https://img.shields.io/badge/DOI-10.3390%2Fapp16115621-blue.svg)](https://doi.org/10.3390/app16115621)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> Fine-Grained Semantic Classification of Disaster-Related Social Media Text for Emergency Management
+This repository contains the public code, evaluation data, and result artifacts for the published paper:
+
+> Xiaodong Wang and Tengfei Yang. 2026. Fine-Grained Semantic Classification of Disaster-Related Social Media Text for Emergency Management. Applied Sciences, 16(11), 5621. https://doi.org/10.3390/app16115621
 
 The study evaluates six actionable semantic categories for disaster-related social media posts: `casualty`, `infrastructure_damage`, `request_for_help`, `rescue_or_aid`, `shelter_or_supply`, and `situation_update`.
 
@@ -10,8 +13,8 @@ The study evaluates six actionable semantic categories for disaster-related soci
 
 ```text
 configs/                 Label definitions
-data/                    Small public evaluation files and sample format
-docs/                    Data and reproducibility notes
+data/                    Public evaluation files and sample input format
+docs/                    Citation, data, and reproducibility notes
 figures/                 Paper figures
 results/metrics/         Machine-readable metrics
 results/tables/          Paper result tables
@@ -19,6 +22,26 @@ src/                     Data conversion, training, evaluation, and figure scrip
 ```
 
 Large model checkpoints, raw third-party datasets, local caches, and credentials are intentionally excluded.
+
+## Quick Start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/generate_figures.py --output-dir figures
+```
+
+On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python src\generate_figures.py --output-dir figures
+```
+
+Install a GPU-enabled PyTorch build separately if needed. Full reproduction commands are in `docs/REPRODUCIBILITY.md`.
 
 ## Data
 
@@ -53,24 +76,6 @@ Chinese boundary-test results:
 | mBERT, English training then Chinese transfer | 0.1921 | 0.2684 | 0.3632 |
 | Chinese-to-English translation + English BERT-base | 0.2090 | 0.3603 | 0.4784 |
 
-## Setup
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-On Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Install the GPU-enabled PyTorch build separately if needed.
-
 ## Reproduction Workflow
 
 1. Download CrisisSense-LLM and place `dialog.json` under `data/external/CrisisSense_LLM/data/`.
@@ -83,7 +88,23 @@ Detailed commands are provided in `docs/REPRODUCIBILITY.md`.
 
 ## Citation
 
-This repository is provided as validation material during manuscript review. Formal citation information will be added after the paper is accepted.
+If you use this repository, please cite the paper:
+
+```bibtex
+@article{Wang2026FGSC,
+  title = {Fine-Grained Semantic Classification of Disaster-Related Social Media Text for Emergency Management},
+  author = {Wang, Xiaodong and Yang, Tengfei},
+  journal = {Applied Sciences},
+  volume = {16},
+  number = {11},
+  pages = {5621},
+  year = {2026},
+  doi = {10.3390/app16115621},
+  url = {https://www.mdpi.com/2076-3417/16/11/5621}
+}
+```
+
+GitHub citation metadata is provided in `CITATION.cff`; a standalone BibTeX entry is provided in `CITATION.bib`.
 
 ## License
 
